@@ -1,0 +1,20 @@
+<!doctype html>
+<title>Demo Login</title>
+<h1>Login</h1>
+<form id="form">
+  <p><input id="email" placeholder="Email"></p>
+  <p><input name="password" type="password" placeholder="Password"></p>
+  <p><select id="role"><option>User</option><option>Admin</option></select></p>
+  <button type="submit">Sign in</button>
+</form>
+<p id="message"></p>
+<script>
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    message.textContent = 'Loading...';
+    setTimeout(() => {
+      const ok = email.value === 'admin@test.com' && form.password.value === 'secret';
+      message.textContent = ok ? 'Welcome, ' + role.value : 'Wrong email or password';
+    }, 800);
+  };
+</script>
